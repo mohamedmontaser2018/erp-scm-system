@@ -87,7 +87,13 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          # Pinned to the exact version this app was developed and tested
+          # against locally (3.31.0, beta channel) - "stable" drifts over
+          # time and a newer stable SDK flipped a deprecation direction on
+          # DropdownButtonFormField's `value` vs `initialValue` param mid-way
+          # through this project, which is exactly the kind of surprise a
+          # pinned CI version avoids.
+          flutter-version: "3.31.0"
 
       - name: Install dependencies
         run: flutter pub get
