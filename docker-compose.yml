@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: erp_scm
+      POSTGRES_USER: erp_scm
+      POSTGRES_PASSWORD: erp_scm_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - erp_scm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_scm -d erp_scm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/erp_scm
+      DB_USER: erp_scm
+      DB_PASSWORD: erp_scm_pw
+      JWT_SECRET: change-me-in-production-please-32bytes-min
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  erp_scm_pgdata:

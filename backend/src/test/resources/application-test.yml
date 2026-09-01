@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/erp_scm_test
+    username: erp_scm
+    password: erp_scm_pw
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    clean-disabled: false
+    locations: classpath:db/migration
+
+erp-scm:
+  jwt:
+    secret: test-only-secret-key-change-me-please-32bytes-min
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+
+logging:
+  level:
+    com.erpscm: INFO
