@@ -93,7 +93,7 @@ jobs:
           # DropdownButtonFormField's `value` vs `initialValue` param mid-way
           # through this project, which is exactly the kind of surprise a
           # pinned CI version avoids.
-          flutter-version: "3.31.0"
+          flutter-version: "3.31.0-0.1.pre"
           channel: beta
 
       - name: Install dependencies
