@@ -94,6 +94,7 @@ jobs:
           # through this project, which is exactly the kind of surprise a
           # pinned CI version avoids.
           flutter-version: "3.31.0"
+          channel: beta
 
       - name: Install dependencies
         run: flutter pub get
